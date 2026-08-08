@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple JS Based Form</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(120deg, #64e0cf, #a9b8e8);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-box {
+            background: white;
+            width: 540px;
+            padding: 55px 40px 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px gray;
+        }
+
+        h1 {
+            text-align: center;
+            color: #7020a5;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            color: #064d9e;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 16px;
+            font-size: 18px;
+            border: 2px solid #55aaf5;
+            border-radius: 12px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #7020a5;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: #ff6845;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e95432;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-box">
+
+        <h1>Simple JS Based Form</h1>
+
+        <form onsubmit="return validateForm()">
+
+            <label>Name</label>
+            <input type="text" id="name" placeholder="Enter Your Name">
+
+            <label>Age</label>
+            <input type="number" id="age" placeholder="Enter Your Age">
+
+            <label>Email</label>
+            <input type="text" id="email" placeholder="Enter Your Email">
+
+            <button type="submit">Submit</button>
+
+        </form>
+    </div>
+
+    <script>
+
+        function validateForm() {
+
+            let name = document.getElementById("name").value;
+            let age = document.getElementById("age").value;
+            let email = document.getElementById("email").value;
+
+            if (name == "") {
+                alert("Please enter your name");
+                return false;
+            }
+
+            if (!/^[A-Za-z ]+$/.test(name)) {
+                alert("Name should contain only letters");
+                return false;
+            }
+
+            if (age == "") {
+                alert("Please enter your age");
+                return false;
+            }
+
+            if (age < 1 || age > 100) {
+                alert("Please enter a valid age");
+                return false;
+            }
+
+            if (email == "") {
+                alert("Please enter your email");
+                return false;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert("Please enter a valid email");
+                return false;
+            }
+
+            alert("Form submitted successfully!");
+
+            return false;
+        }
+
+    </script>
+
+</body>
+</html>
